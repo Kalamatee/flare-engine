@@ -5,7 +5,7 @@ include $(SRCDIR)/config/aros.cfg
 
 #MM- iconset-Gorilla-contrib-games-flaregame : flare-gorillaicons-game
 
-FLARENGINE_EXEDIR := $(AROS_CONTRIB)/Games/Rpg/Flare
+FLARENGINE_EXEDIR := $(AROS_CONTRIB)/Games/RPG/Flare
 FLARENGINE_ICONS := Flare
 
 %build_icons mmake=flare-gorillaicons-game icons="$(FLARENGINE_ICONS)" dir=$(FLARENGINE_EXEDIR)
