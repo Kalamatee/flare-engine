@@ -115,6 +115,15 @@ Else (NOT SDL2MIXER_FOUND)
 	INCLUDE_DIRECTORIES(${SDL2MIXER_INCLUDE_DIR})
 EndIf (NOT SDL2MIXER_FOUND)
 
+# SDL2_mixer is a static library on AROS: take its link line from pkg-config,
+# which also names the libraries SDL2_mixer itself uses.
+If (AROS)
+	Find_Package(PkgConfig REQUIRED)
+	pkg_check_modules(SDL2MIXER_PC REQUIRED SDL2_mixer)
+	LINK_DIRECTORIES(${SDL2MIXER_PC_STATIC_LIBRARY_DIRS})
+	Set (SDL2MIXER_LIBRARY ${SDL2MIXER_PC_STATIC_LIBRARIES})
+EndIf (AROS)
+
 Find_Package(SDL2_ttf)
 If (NOT SDL2TTF_FOUND)
 	Message (FATAL_ERROR "Couldn't find SDL2-ttf development files. On Debian-based systems (such as Ubuntu) you should install the 'libsdl2-ttf-dev' package.")
